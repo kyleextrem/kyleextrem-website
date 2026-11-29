@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 function SunIcon({ className }: { className?: string }) {
   return (
@@ -53,25 +53,40 @@ export function ThemeToggle({
 }: {
   className?: string;
 }) {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<"light" | "dark" | null>(null);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
+    // Read current theme on mount
     const current = document.documentElement.getAttribute("data-theme");
     setTheme(current === "dark" ? "dark" : "light");
   }, []);
 
   function toggleTheme() {
-    setTheme((prev) => {
-      const next = prev === "dark" ? "light" : "dark";
-      if (next === "dark") {
-        document.documentElement.setAttribute("data-theme", "dark");
-        localStorage.setItem("theme", "dark");
-      } else {
-        document.documentElement.removeAttribute("data-theme");
-        localStorage.removeItem("theme");
-      }
-      return next;
-    });
+    const next = theme === "dark" ? "light" : "dark";
+    
+    if (next === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      localStorage.setItem("theme", "dark");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+      localStorage.removeItem("theme");
+    }
+    
+    setTheme(next);
+  }
+
+  // Don't render until we know the theme (avoid hydration mismatch)
+  if (theme === null) {
+    return (
+      <button
+        type="button"
+        disabled
+        className={`border-0 bg-transparent p-1 text-muted cursor-pointer ${className}`}
+        style={{ opacity: 0 }}
+      >
+        <SunIcon />
+      </button>
+    );
   }
 
   return (

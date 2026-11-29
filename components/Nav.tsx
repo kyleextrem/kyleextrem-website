@@ -27,8 +27,7 @@ export function Nav() {
           <Link href="/about" className="px-2 text-muted no-underline hover:text-foreground">
             About
           </Link>
-          <span className="text-muted mx-1">·</span>
-          <ThemeToggle />
+          <ThemeToggle className="ml-2" />
         </div>
       </div>
     </nav>
