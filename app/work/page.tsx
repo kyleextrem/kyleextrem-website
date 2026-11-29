@@ -1,92 +1,62 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ExternalLink } from "@/components/ExternalLink";
 import { siteConfig } from "@/lib/config/site";
 
 export const metadata: Metadata = {
   title: "Work",
-  description:
-    "The three businesses Kyle Extrem runs in Newcastle, NSW: Newcastle Digest, Testimo and Digest Studio.",
+  description: "Kyle Extrem runs Digest Media: Newcastle Digest, Testimo and Digest Studio.",
 };
 
 export default function WorkPage() {
   return (
-    <main className="mx-auto max-w-content px-6 pb-16 pt-12 md:px-0 md:pt-12">
-      <h1 className="mb-8 font-heading text-[32px] font-bold">Work</h1>
+    <main className="mx-auto max-w-[650px] px-6 py-16 md:py-24">
+      <header className="mb-16">
+        <Link href="/" className="mb-6 inline-block text-[15px] text-tertiary underline decoration-1 underline-offset-4">
+          ← Kyle Extrem
+        </Link>
+        <h1 className="mb-3 text-[32px] font-medium leading-tight tracking-tight">
+          Work
+        </h1>
+      </header>
 
-      <div className="space-y-8 text-[18px] leading-[1.8]">
-        <div>
-          <h2 className="mb-3 font-heading text-[24px] font-bold">
-            Newcastle Digest
-          </h2>
-          <p>
-            Newcastle&apos;s independent weekly guide to events, food, live music,
-            sport, culture and local stories. Free, every Wednesday.
-          </p>
-          <p className="text-[16px] text-muted">
-            {siteConfig.stats.digestSubscribers} subscribers ·{" "}
-            {siteConfig.stats.digestOpenRate} open rate (last 4 weeks)
-          </p>
-          <p className="mt-3 space-x-4">
-            <ExternalLink
-              href={siteConfig.links.newcastleDigest}
-              className="no-underline hover:underline"
-            >
-              Visit newcastledigest.com →
-            </ExternalLink>
-            <ExternalLink
-              href={siteConfig.links.newcastleDigestAdvertise}
-              className="no-underline hover:underline"
-            >
-              Advertise in the Digest →
-            </ExternalLink>
-          </p>
-        </div>
+      <section className="mb-16 space-y-6 text-[17px] leading-relaxed">
+        <p>
+          I run Digest Media: three businesses in Newcastle, Australia. Started in {siteConfig.stats.digestStartYear}.
+        </p>
+      </section>
 
-        <div>
-          <h2 className="mb-3 font-heading text-[24px] font-bold">Testimo</h2>
-          <p>
-            Australian review software for service businesses. You send one link after
-            each job to collect Google reviews, photos, testimonials and referrals.
-          </p>
-          <p className="mt-3">
-            <ExternalLink
-              href={siteConfig.links.testimo}
-              className="no-underline hover:underline"
-            >
-              Visit testimo.com.au →
-            </ExternalLink>
-          </p>
-        </div>
+      <section className="space-y-12">
+        {siteConfig.projects.map((project) => (
+          <div key={project.name}>
+            <h2 className="mb-2 text-[20px] font-medium">
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-1 underline-offset-4"
+              >
+                {project.name}
+              </a>
+            </h2>
+            {"metric" in project && project.metric && (
+              <p className="mb-3 text-[15px] text-tertiary">
+                {"subscribers" in project.metric
+                  ? `${project.metric.subscribers.toLocaleString()} subscribers · ${project.metric.openRate}% open rate (last 4 weeks)`
+                  : project.metric.price}
+              </p>
+            )}
+            <p className="text-[17px] leading-relaxed text-secondary">
+              {project.description}
+            </p>
+          </div>
+        ))}
+      </section>
 
-        <div>
-          <h2 className="mb-3 font-heading text-[24px] font-bold">
-            Digest Studio
-          </h2>
-          <p>
-            A Newcastle marketing studio. It does websites, local SEO and content, and
-            clients can advertise in Newcastle Digest. You work with me directly.
-          </p>
-          <p className="mt-3">
-            <ExternalLink
-              href={siteConfig.links.digestStudio}
-              className="no-underline hover:underline"
-            >
-              Visit digeststudio.com.au →
-            </ExternalLink>
-          </p>
-        </div>
-
-        <div className="pt-4">
-          <p>
-            For marketing work, go to Digest Studio. For anything else,{" "}
-            <Link href="/contact" className="underline hover:no-underline">
-              contact me
-            </Link>
-            .
-          </p>
-        </div>
-      </div>
+      <footer className="mt-16 border-t border-border pt-8 text-[15px] text-tertiary">
+        <Link href="/" className="underline decoration-1 underline-offset-4">
+          ← Home
+        </Link>
+      </footer>
     </main>
   );
 }

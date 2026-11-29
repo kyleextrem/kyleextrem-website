@@ -2,80 +2,64 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --bg: #ffffff;
-  --bg-subtle: #f7f7f5;
-  --text: #111111;
-  --text-muted: #888888;
-  --border: #e5e5e5;
-}
-
-html[data-theme="dark"] {
-  --bg: #111111;
-  --bg-subtle: #1a1a1a;
-  --text: #f0f0f0;
-  --text-muted: #666666;
-  --border: #2a2a2a;
-}
-
 @layer base {
+  :root {
+    --background: 255 255 255;
+    --foreground: 10 10 10;
+    --secondary: 100 100 100;
+    --tertiary: 150 150 150;
+    --border: 230 230 230;
+    --accent: 0 0 0;
+  }
+
+  * {
+    border-color: rgb(var(--border));
+  }
+
   body {
-    background-color: var(--bg);
-    color: var(--text);
-    transition: background-color 0.2s ease, color 0.2s ease;
-    line-height: 1.7;
-    font-size: 15px;
+    background-color: rgb(var(--background));
+    color: rgb(var(--foreground));
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
   }
 
   a {
-    color: var(--text);
-    text-decoration: none;
-    text-underline-offset: 2px;
+    transition: color 0.15s ease;
   }
 
   a:hover {
-    text-decoration: underline;
+    color: rgb(var(--accent));
   }
 
-  p {
-    margin: 0;
+  ::selection {
+    background-color: rgb(var(--foreground));
+    color: rgb(var(--background));
   }
 }
 
 @layer utilities {
-  .font-heading {
-    font-family: var(--font-playfair-display), serif;
+  .text-balance {
+    text-wrap: balance;
   }
 
-  .text-muted {
-    color: var(--text-muted);
+  .text-secondary {
+    color: rgb(var(--secondary));
   }
 
-  .text-foreground {
-    color: var(--text);
+  .text-tertiary {
+    color: rgb(var(--tertiary));
   }
 
-  .bg-background {
-    background-color: var(--bg);
+  .text-accent {
+    color: rgb(var(--accent));
   }
 
-  .border-subtle {
-    border-color: var(--border);
+  .border-border {
+    border-color: rgb(var(--border));
   }
 
-  .photo-overlay {
-    background-color: rgba(0, 0, 0, 0.15);
+  .bg-muted {
+    background-color: rgb(250 250 250);
   }
-}
-
-[data-beehiiv-embed] {
-  isolation: isolate;
-  max-width: 100%;
-  overflow: hidden;
-}
-
-[data-beehiiv-embed] iframe {
-  max-width: 100% !important;
 }

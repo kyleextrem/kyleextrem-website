@@ -12,6 +12,11 @@ const nextConfig = {
         destination: "/work",
         permanent: true,
       },
+      {
+        source: "/contact",
+        destination: "/about",
+        permanent: true,
+      },
     ];
   },
 };

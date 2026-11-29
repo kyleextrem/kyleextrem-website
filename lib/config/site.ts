@@ -2,42 +2,50 @@ export const siteConfig = {
   name: "Kyle Extrem",
   siteUrl: "https://www.kyleextrem.com",
   description:
-    "Kyle Extrem runs Newcastle Digest, Testimo and Digest Studio in Newcastle, NSW, and writes The Working File.",
+    "Kyle Extrem builds media and software in Newcastle, Australia. He runs Newcastle Digest, Testimo and Digest Studio.",
+  location: "Newcastle, NSW, Australia",
 
+  // Verified stats as of 15 Nov 2026
   stats: {
-    digestSubscribers: "7,680+",
-    digestOpenRate: "55%",
-    digestInstagram: "5,400", // [KYLE TO CONFIRM: which handle?]
-    asOf: "15 Nov 2026",
+    digestSubscribers: 7680,
+    digestOpenRate: 55, // percentage, last 4 weeks
+    testimoPricing: 49, // AUD/month
+    digestStartYear: 2024,
+    statsAsOf: "15 Nov 2026",
   },
 
-  links: {
-    newcastleDigest: "https://www.newcastledigest.com",
-    newcastleDigestAdvertise: "https://www.newcastledigest.com/work",
-    testimo: "https://www.testimo.com.au",
-    digestStudio: "https://www.digeststudio.com.au",
-    workingFile: "https://working-file.beehiiv.com",
-  },
+  projects: [
+    {
+      name: "Newcastle Digest",
+      url: "https://www.newcastledigest.com",
+      description: "Free weekly newsletter on Newcastle life, food and events",
+      metric: { subscribers: 7680, openRate: 55 },
+    },
+    {
+      name: "Testimo",
+      url: "https://www.testimo.com.au",
+      description:
+        "Review software for Australian small businesses. Collects Google reviews, testimonials and referrals from one link after a job",
+      metric: { price: "$49 AUD/month" },
+    },
+    {
+      name: "Digest Studio",
+      url: "https://www.digeststudio.com.au",
+      description: "Websites, local SEO and campaigns for Newcastle businesses",
+    },
+  ],
 
   social: {
     x: "https://x.com/kyledigestmedia",
-    instagram: "https://instagram.com/kyleextrem",
-    // LinkedIn intentionally omitted per Kyle's request
-  },
-
-  beehiiv: {
-    workingFileFormId: "62d44c8d-e4b3-4b2d-87a7-76bdc1e36ca7",
-  },
-
-  hubspot: {
-    // TODO: Kyle to provide actual values
-    portalId: "HUBSPOT_PORTAL_ID",
-    formId: "HUBSPOT_FORM_ID",
-    region: "HUBSPOT_REGION",
+    // LinkedIn intentionally omitted
+    // Instagram count unverified, omitted
   },
 
   author: {
     name: "Kyle Extrem",
-    email: "kyle@newcastledigest.com", // [KYLE TO CONFIRM: still the preferred public email?]
+    email: "kyle@newcastledigest.com",
   },
+
+  // Tech stack mentioned on site
+  tools: ["Cursor", "Next.js", "Vercel", "Supabase"],
 } as const;

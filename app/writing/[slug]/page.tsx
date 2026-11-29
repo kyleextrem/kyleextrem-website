@@ -5,10 +5,7 @@ import Link from "next/link";
 import { PortableText } from "@portabletext/react";
 import { getPost, getAllPostSlugs } from "@/sanity/lib/api";
 import { urlForImage } from "@/sanity/lib/image";
-import { portableTextComponents } from "@/components/PortableTextComponents";
-import { BeehiivEmbed } from "@/components/BeehiivEmbed";
 import { siteConfig } from "@/lib/config/site";
-import { SectionHeading } from "@/components/SectionHeading";
 
 // Allow dynamic post URLs not pre-generated at build time
 export const dynamicParams = true;
@@ -58,6 +55,98 @@ export async function generateMetadata({
   };
 }
 
+const portableTextComponents = {
+  types: {
+    image: ({ value }: any) => {
+      const imageUrl = urlForImage(value);
+      if (!imageUrl) return null;
+
+      return (
+        <figure className="my-8">
+          <Image
+            src={imageUrl.url()}
+            alt={value.alt || ""}
+            width={1200}
+            height={675}
+            className="w-full"
+          />
+          {value.alt && (
+            <figcaption className="mt-2 text-center text-[15px] text-tertiary">
+              {value.alt}
+            </figcaption>
+          )}
+        </figure>
+      );
+    },
+    code: ({ value }: any) => {
+      return (
+        <pre className="my-6 overflow-x-auto rounded bg-muted p-4">
+          <code className="text-[14px]">{value.code}</code>
+        </pre>
+      );
+    },
+  },
+  block: {
+    h1: ({ children }: any) => (
+      <h1 className="mb-6 mt-10 text-[28px] font-medium leading-tight tracking-tight">
+        {children}
+      </h1>
+    ),
+    h2: ({ children }: any) => (
+      <h2 className="mb-4 mt-10 text-[24px] font-medium leading-tight tracking-tight">
+        {children}
+      </h2>
+    ),
+    h3: ({ children }: any) => (
+      <h3 className="mb-3 mt-8 text-[20px] font-medium leading-tight">
+        {children}
+      </h3>
+    ),
+    normal: ({ children }: any) => (
+      <p className="mb-6 text-[17px] leading-relaxed">{children}</p>
+    ),
+    blockquote: ({ children }: any) => (
+      <blockquote className="my-6 border-l-2 border-border pl-6 italic text-secondary">
+        {children}
+      </blockquote>
+    ),
+  },
+  marks: {
+    link: ({ children, value }: any) => {
+      const rel = !value.href.startsWith("/")
+        ? "noopener noreferrer"
+        : undefined;
+      return (
+        <a
+          href={value.href}
+          rel={rel}
+          target={value.blank ? "_blank" : undefined}
+          className="underline decoration-1 underline-offset-4"
+        >
+          {children}
+        </a>
+      );
+    },
+    strong: ({ children }: any) => (
+      <strong className="font-medium">{children}</strong>
+    ),
+    em: ({ children }: any) => <em className="italic">{children}</em>,
+    code: ({ children }: any) => (
+      <code className="rounded bg-muted px-1.5 py-0.5 text-[15px]">
+        {children}
+      </code>
+    ),
+  },
+  list: {
+    bullet: ({ children }: any) => (
+      <ul className="my-6 ml-6 list-disc space-y-2">{children}</ul>
+    ),
+    number: ({ children }: any) => (
+      <ol className="my-6 ml-6 list-decimal space-y-2">{children}</ol>
+    ),
+  },
+};
+
 export default async function PostPage({
   params,
 }: {
@@ -74,53 +163,52 @@ export default async function PostPage({
     post.mainImage?.asset?._ref ? urlForImage(post.mainImage as any) : null;
 
   return (
-    <main className="mx-auto max-w-content px-6 pb-16 pt-12 md:px-0 md:pt-12">
+    <main className="mx-auto max-w-[650px] px-6 py-16 md:py-24">
       <article>
-        <header className="mb-8">
-          <h1 className="mb-4 font-heading text-[32px] font-bold">
+        <Link
+          href="/writing"
+          className="mb-8 inline-block text-[15px] text-tertiary underline decoration-1 underline-offset-4"
+        >
+          ← Writing
+        </Link>
+
+        <header className="mb-10">
+          <h1 className="mb-4 text-[32px] font-medium leading-tight tracking-tight">
             {post.title}
           </h1>
-          <p className="text-sm text-muted">
-            {new Date(post.publishedAt).toLocaleDateString("en-AU", {
-              day: "numeric",
+          <time className="text-[15px] text-tertiary">
+            {new Date(post.publishedAt).toLocaleDateString("en-US", {
               month: "long",
+              day: "numeric",
               year: "numeric",
             })}
-          </p>
+          </time>
         </header>
 
         {imageUrl && (
-          <div className="mb-8">
+          <div className="mb-10">
             <Image
               src={imageUrl.url()}
               alt={post.mainImage?.alt || ""}
               width={1200}
-              height={630}
-              className="w-full rounded-lg"
+              height={675}
+              className="w-full"
             />
           </div>
         )}
 
-        <div className="space-y-4 text-[18px] [&_a]:underline [&_a]:underline-offset-2 [&_h2]:mt-8 [&_h2]:font-heading [&_h2]:font-normal [&_h3]:mt-6 [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-5">
+        <div className="prose-custom">
           {post.body && (
-            <PortableText value={post.body} components={portableTextComponents} />
+            <PortableText value={post.body as any} components={portableTextComponents} />
           )}
         </div>
-
-        <section className="mt-12">
-          <SectionHeading>Subscribe to The Working File</SectionHeading>
-          <p className="mb-4 text-sm text-muted">
-            New posts straight to your inbox
-          </p>
-          <BeehiivEmbed />
-        </section>
-
-        <p className="mt-12">
-          <Link href="/writing" className="no-underline hover:underline">
-            ← All posts
-          </Link>
-        </p>
       </article>
+
+      <footer className="mt-16 border-t border-border pt-8 text-[15px] text-tertiary">
+        <Link href="/writing" className="underline decoration-1 underline-offset-4">
+          ← All posts
+        </Link>
+      </footer>
     </main>
   );
 }

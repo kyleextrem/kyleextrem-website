@@ -1,26 +1,18 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
-import { Playfair_Display } from "next/font/google";
-import { Nav } from "@/components/Nav";
+import { Inter } from "next/font/google";
 import { siteConfig } from "@/lib/config/site";
 import "./globals.css";
 
-const geistSans = localFont({
-  src: "../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
-  variable: "--font-geist-sans",
-  weight: "100 900",
-});
-
-const playfairDisplay = Playfair_Display({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-playfair-display",
+  variable: "--font-inter",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: "Kyle Extrem · Newcastle, NSW",
+    default: "Kyle Extrem",
     template: "%s · Kyle Extrem",
   },
   description: siteConfig.description,
@@ -29,12 +21,12 @@ export const metadata: Metadata = {
     locale: "en_AU",
     url: siteConfig.siteUrl,
     siteName: siteConfig.name,
-    title: "Kyle Extrem · Newcastle, NSW",
+    title: "Kyle Extrem",
     description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kyle Extrem · Newcastle, NSW",
+    title: "Kyle Extrem",
     description: siteConfig.description,
   },
 };
@@ -45,19 +37,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${playfairDisplay.variable}`}>
-      <head>
-        <script
-          // Read theme preference before rendering to avoid FOUC.
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();`,
-          }}
-        />
-      </head>
-      <body className={`${geistSans.className} font-sans`}>
-        <Nav />
-        {children}
-      </body>
+    <html lang="en" className={inter.variable}>
+      <body className={`${inter.className} antialiased`}>{children}</body>
     </html>
   );
 }

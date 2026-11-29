@@ -1,53 +1,77 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { SocialLinks } from "@/components/SocialLinks";
+import Link from "next/link";
 import { siteConfig } from "@/lib/config/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description:
-    "Kyle Extrem lives in Newcastle, NSW. He runs Newcastle Digest, Testimo and Digest Studio.",
+  description: `Kyle Extrem builds media and software in ${siteConfig.location}.`,
 };
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto max-w-content px-6 pb-16 pt-12 md:px-0 md:pt-12">
-      <h1 className="mb-8 font-heading text-[32px] font-bold">About</h1>
+    <main className="mx-auto max-w-[650px] px-6 py-16 md:py-24">
+      <header className="mb-16">
+        <Link href="/" className="mb-6 inline-block text-[15px] text-tertiary underline decoration-1 underline-offset-4">
+          ← Kyle Extrem
+        </Link>
+        <h1 className="mb-3 text-[32px] font-medium leading-tight tracking-tight">
+          About
+        </h1>
+      </header>
 
-      <div className="mb-8">
-        <p className="text-sm text-muted italic">[PHOTO: Kyle, portrait. KYLE TO SUPPLY]</p>
-      </div>
+      <section className="space-y-6 text-[17px] leading-relaxed">
+        <p>
+          I'm Kyle Extrem. I live in {siteConfig.location}.
+        </p>
 
-      <div className="space-y-4 text-[18px] leading-[1.8]">
         <p>
-          I&apos;m Kyle Extrem. I live in Newcastle, NSW.{" "}
-          <span className="text-muted">
-            [KYLE TO CONFIRM: grew up here, or moved here in YEAR]
-          </span>
+          I run Digest Media: Newcastle Digest, Testimo and Digest Studio.
         </p>
-        <p>
-          I started Newcastle Digest in August 2024{" "}
-          <span className="text-muted">[KYLE TO CONFIRM]</span> because there wasn&apos;t
-          a local newsletter I wanted to read. It goes out every Wednesday to{" "}
-          {siteConfig.stats.digestSubscribers} subscribers.
-        </p>
-        <p>
-          I built Testimo to help Australian small businesses get Google reviews,
-          photos, testimonials and referrals after a job.{" "}
-          <span className="text-muted">
-            [KYLE TO CONFIRM: one line on why you built it]
-          </span>
-        </p>
-        <p>
-          Digest Studio grew out of both. Newcastle businesses asked for help with the
-          same work I was doing for my own businesses. It&apos;s me, working directly
-          with each client.
-        </p>
-        <p>I write The Working File about what I learn running all three.</p>
-        <p>I take photos on a Sony A6700.</p>
-      </div>
 
-      <SocialLinks variant="text" className="mt-8" />
+        <p>
+          Newcastle Digest started in {siteConfig.stats.digestStartYear}. It's
+          a free weekly newsletter on Newcastle life, food and events. It goes
+          out every Wednesday to {siteConfig.stats.digestSubscribers.toLocaleString()}{" "}
+          subscribers.
+        </p>
+
+        <p>
+          Testimo helps Australian small businesses collect Google reviews,
+          testimonials and referrals from one link after a job.
+        </p>
+
+        <p>
+          Digest Studio does websites, local SEO and campaigns for Newcastle
+          businesses.
+        </p>
+
+        <p>
+          I build with {siteConfig.tools.join(", ")}.
+        </p>
+
+        <p>
+          I write about building media, software and AI, and about deciding
+          what's worth building.
+        </p>
+      </section>
+
+      <footer className="mt-16 border-t border-border pt-8 text-[15px] text-tertiary">
+        <a
+          href={siteConfig.social.x}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline decoration-1 underline-offset-4"
+        >
+          X
+        </a>
+        {" · "}
+        <a
+          href={`mailto:${siteConfig.author.email}`}
+          className="underline decoration-1 underline-offset-4"
+        >
+          Email
+        </a>
+      </footer>
     </main>
   );
 }

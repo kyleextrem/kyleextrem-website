@@ -1,149 +1,127 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink } from "@/components/ExternalLink";
-import { SectionHeading } from "@/components/SectionHeading";
-import { SocialLinks } from "@/components/SocialLinks";
-import { getProfilePhotoSrc } from "@/lib/profile";
-import { getAllPosts as getAllSanityPosts } from "@/sanity/lib/api";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import { getAllPosts } from "@/sanity/lib/api";
 import { siteConfig } from "@/lib/config/site";
 
 export default async function HomePage() {
-  const recentPosts = (await getAllSanityPosts()).slice(0, 1);
-  const profilePhotoSrc = getProfilePhotoSrc();
+  const recentPosts = (await getAllPosts()).slice(0, 5);
 
   return (
-    <main className="mx-auto max-w-content px-6 pb-16 pt-16 md:px-0 md:pt-16">
-      <div className="fixed right-6 top-6 z-20">
-        <ThemeToggle />
-      </div>
-      <header className="mb-12">
-        {profilePhotoSrc ? (
-          <div className="relative mb-4 h-[80px] w-[80px] overflow-hidden rounded-full">
-            <Image
-              src={profilePhotoSrc}
-              alt="Kyle Extrem"
-              width={80}
-              height={80}
-              className="h-[80px] w-[80px] object-cover"
-              priority
-            />
-          </div>
-        ) : null}
-        <p className="mb-0 font-heading text-[28px] font-bold leading-none">
+    <main className="mx-auto max-w-[650px] px-6 py-16 md:py-24">
+      <header className="mb-16">
+        <h1 className="mb-3 text-[32px] font-medium leading-tight tracking-tight">
           Kyle Extrem
+        </h1>
+        <p className="text-[17px] leading-relaxed text-secondary">
+          {siteConfig.location}
         </p>
-        <p className="mt-1 text-sm text-muted">Newcastle, NSW</p>
-        <SocialLinks className="mt-2" />
       </header>
 
-      <div className="space-y-4 text-[18px] leading-[1.8]">
+      <section className="mb-16 space-y-6 text-[17px] leading-relaxed">
         <p>
-          I&apos;m Kyle. I live in Newcastle, NSW and run three businesses here.
+          I build media and software. I run{" "}
+          <Link href="/work" className="underline underline-offset-4">
+            Digest Media
+          </Link>
+          : three businesses in Newcastle, Australia.
+        </p>
+        
+        <p>
+          I write about building media, software and AI, and about deciding
+          what's worth building.
         </p>
 
-        <div className="space-y-3">
-          <div>
-            <p className="mb-1 font-semibold">Newcastle Digest</p>
-            <p className="mb-1 text-[16px]">
-              A free weekly email about what&apos;s on in Newcastle. It goes out every
-              Wednesday.
-            </p>
-            <p className="text-sm text-muted">
-              {siteConfig.stats.digestSubscribers} subscribers ·{" "}
-              {siteConfig.stats.digestOpenRate} open rate (last 4 weeks) ·{" "}
-              {siteConfig.stats.digestInstagram} Instagram followers [KYLE TO CONFIRM]
-            </p>
-            <p>
-              →{" "}
-              <ExternalLink
-                href={siteConfig.links.newcastleDigest}
-                className="no-underline hover:underline"
-              >
-                {siteConfig.links.newcastleDigest}
-              </ExternalLink>
-            </p>
-          </div>
+        <p>
+          I build with {siteConfig.tools.join(", ")}.
+        </p>
+      </section>
 
-          <div>
-            <p className="mb-1 font-semibold">Testimo</p>
-            <p className="mb-1 text-[16px]">
-              Review software for Australian small businesses. You send one link after
-              a job, and the customer can leave a Google review, photos, a testimonial
-              or a referral.
-            </p>
-            <p>
-              →{" "}
-              <ExternalLink
-                href={siteConfig.links.testimo}
-                className="no-underline hover:underline"
-              >
-                {siteConfig.links.testimo}
-              </ExternalLink>
-            </p>
-          </div>
-
-          <div>
-            <p className="mb-1 font-semibold">Digest Studio</p>
-            <p className="mb-1 text-[16px]">
-              Websites, local SEO and content for Newcastle businesses.
-            </p>
-            <p>
-              →{" "}
-              <ExternalLink
-                href={siteConfig.links.digestStudio}
-                className="no-underline hover:underline"
-              >
-                {siteConfig.links.digestStudio}
-              </ExternalLink>
-            </p>
-          </div>
+      <section className="mb-16">
+        <h2 className="mb-6 text-[13px] font-medium uppercase tracking-wide text-tertiary">
+          Projects
+        </h2>
+        <div className="space-y-8">
+          {siteConfig.projects.map((project) => (
+            <div key={project.name}>
+              <div className="mb-1 flex items-baseline gap-3">
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium underline decoration-1 underline-offset-4"
+                >
+                  {project.name}
+                </a>
+                {"metric" in project && project.metric && (
+                  <span className="text-[15px] text-tertiary">
+                    {"subscribers" in project.metric
+                      ? `${project.metric.subscribers.toLocaleString()} subscribers, ${project.metric.openRate}% open rate`
+                      : project.metric.price}
+                  </span>
+                )}
+              </div>
+              <p className="text-[15px] leading-relaxed text-secondary">
+                {project.description}
+              </p>
+            </div>
+          ))}
         </div>
-      </div>
+      </section>
 
-      {recentPosts.length > 0 ? (
-        <>
-          <SectionHeading>Latest writing</SectionHeading>
-          <ul className="list-none space-y-2 p-0">
+      {recentPosts.length > 0 && (
+        <section className="mb-16">
+          <h2 className="mb-6 text-[13px] font-medium uppercase tracking-wide text-tertiary">
+            Writing
+          </h2>
+          <div className="space-y-4">
             {recentPosts.map((post) => (
-              <li key={post._id}>
+              <div key={post._id}>
                 <Link
                   href={`/writing/${post.slug.current}`}
-                  className="no-underline hover:underline"
+                  className="group block"
                 >
-                  {post.title}
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-medium underline decoration-1 underline-offset-4 group-hover:decoration-2">
+                      {post.title}
+                    </span>
+                    <span className="text-[15px] text-tertiary">
+                      {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric",
+                      })}
+                    </span>
+                  </div>
                 </Link>
-                <span className="text-muted">
-                  {" "}
-                  ·{" "}
-                  {new Date(post.publishedAt).toLocaleDateString("en-AU", {
-                    day: "numeric",
-                    month: "short",
-                    year: "numeric",
-                  })}
-                </span>
-              </li>
+              </div>
             ))}
-          </ul>
-          <p className="mt-4">
-            <Link href="/writing" className="no-underline hover:underline">
+          </div>
+          <div className="mt-6">
+            <Link
+              href="/writing"
+              className="text-[15px] underline decoration-1 underline-offset-4"
+            >
               All posts →
             </Link>
-          </p>
-        </>
-      ) : null}
+          </div>
+        </section>
+      )}
 
-      <div className="mt-12">
-        <Link
-          href="/contact"
-          className="inline-block rounded-md bg-foreground px-6 py-3 font-medium text-background no-underline hover:opacity-90"
+      <footer className="border-t border-border pt-8 text-[15px] text-tertiary">
+        <a
+          href={siteConfig.social.x}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline decoration-1 underline-offset-4"
         >
-          Get in touch →
-        </Link>
-      </div>
-
-      <footer className="mt-16 text-sm text-muted">
-        <small>Figures as of {siteConfig.stats.asOf}.</small>
+          X
+        </a>
+        {" · "}
+        <a
+          href={`mailto:${siteConfig.author.email}`}
+          className="underline decoration-1 underline-offset-4"
+        >
+          Email
+        </a>
       </footer>
     </main>
   );

@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BeehiivEmbed } from "@/components/BeehiivEmbed";
 import { getAllPosts } from "@/sanity/lib/api";
 
 export const metadata: Metadata = {
-  title: "The Working File",
-  description:
-    "The Working File is Kyle Extrem's newsletter about local media, newsletters, travel and Newcastle.",
+  title: "Writing",
+  description: "Kyle Extrem writes about building media, software and AI.",
 };
 
 // Revalidate every 60 seconds (time-based ISR)
@@ -16,41 +14,59 @@ export default async function WritingPage() {
   const posts = await getAllPosts();
 
   return (
-    <main className="mx-auto max-w-content px-6 pb-16 pt-12 md:px-0 md:pt-12">
-      <h1 className="mb-8 font-heading text-[32px] font-bold">The Working File</h1>
-      <p className="mb-8 text-[18px] leading-[1.8]">
-        Notes on local media, newsletters, travel and Newcastle. I post when I have
-        something to say.
-      </p>
+    <main className="mx-auto max-w-[650px] px-6 py-16 md:py-24">
+      <header className="mb-16">
+        <Link href="/" className="mb-6 inline-block text-[15px] text-tertiary underline decoration-1 underline-offset-4">
+          ← Kyle Extrem
+        </Link>
+        <h1 className="mb-3 text-[32px] font-medium leading-tight tracking-tight">
+          Writing
+        </h1>
+        <p className="text-[17px] leading-relaxed text-secondary">
+          Building media, software and AI. Deciding what's worth building.
+        </p>
+      </header>
 
-      <BeehiivEmbed />
-
-      {posts.length > 0 ? (
-        <>
-          <h2 className="mb-4 mt-12 font-heading text-[24px] font-bold">Posts</h2>
-          <ul className="list-none space-y-3 p-0">
+      <section>
+        {posts.length === 0 ? (
+          <div className="py-12 text-center">
+            <p className="text-[15px] text-tertiary">No posts yet.</p>
+          </div>
+        ) : (
+          <div className="space-y-8">
             {posts.map((post) => (
-              <li key={post._id}>
+              <article key={post._id}>
                 <Link
                   href={`/writing/${post.slug.current}`}
-                  className="block no-underline hover:underline"
+                  className="group block"
                 >
-                  <span className="font-medium">{post.title}</span>
-                  <span className="text-muted">
-                    {" "}
-                    ·{" "}
-                    {new Date(post.publishedAt).toLocaleDateString("en-AU", {
+                  <h2 className="mb-1 text-[20px] font-medium underline decoration-1 underline-offset-4 group-hover:decoration-2">
+                    {post.title}
+                  </h2>
+                  <time className="text-[15px] text-tertiary">
+                    {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                      month: "long",
                       day: "numeric",
-                      month: "short",
                       year: "numeric",
                     })}
-                  </span>
+                  </time>
+                  {post.excerpt && (
+                    <p className="mt-2 text-[17px] leading-relaxed text-secondary">
+                      {post.excerpt}
+                    </p>
+                  )}
                 </Link>
-              </li>
+              </article>
             ))}
-          </ul>
-        </>
-      ) : null}
+          </div>
+        )}
+      </section>
+
+      <footer className="mt-16 border-t border-border pt-8 text-[15px] text-tertiary">
+        <Link href="/" className="underline decoration-1 underline-offset-4">
+          ← Home
+        </Link>
+      </footer>
     </main>
   );
 }
