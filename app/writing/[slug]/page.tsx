@@ -163,20 +163,13 @@ export default async function PostPage({
     post.mainImage?.asset?._ref ? urlForImage(post.mainImage as any) : null;
 
   return (
-    <main className="mx-auto max-w-[650px] px-6 py-16 md:py-24">
+    <main className="mx-auto max-w-[650px] px-6 py-16 md:py-20">
       <article>
-        <Link
-          href="/writing"
-          className="mb-8 inline-block text-[15px] text-tertiary underline decoration-1 underline-offset-4"
-        >
-          ← Writing
-        </Link>
-
         <header className="mb-10">
-          <h1 className="mb-4 text-[32px] font-medium leading-tight tracking-tight">
+          <h1 className="mb-4 text-[28px] font-medium leading-tight tracking-tight">
             {post.title}
           </h1>
-          <time className="text-[15px] text-tertiary">
+          <time className="text-[14px] text-tertiary">
             {new Date(post.publishedAt).toLocaleDateString("en-US", {
               month: "long",
               day: "numeric",
@@ -204,10 +197,22 @@ export default async function PostPage({
         </div>
       </article>
 
-      <footer className="mt-16 border-t border-border pt-8 text-[15px] text-tertiary">
-        <Link href="/writing" className="underline decoration-1 underline-offset-4">
-          ← All posts
-        </Link>
+      <footer className="mt-16 border-t border-border pt-6 text-[14px] text-tertiary">
+        <a
+          href="https://x.com/kyledigestmedia"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline decoration-1 underline-offset-4 hover:text-foreground"
+        >
+          @kyledigestmedia
+        </a>
+        {" · "}
+        <a
+          href="mailto:kyle@newcastledigest.com"
+          className="underline decoration-1 underline-offset-4 hover:text-foreground"
+        >
+          Email
+        </a>
       </footer>
     </main>
   );

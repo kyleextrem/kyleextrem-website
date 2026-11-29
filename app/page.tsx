@@ -6,60 +6,38 @@ export default async function HomePage() {
   const recentPosts = (await getAllPosts()).slice(0, 5);
 
   return (
-    <main className="mx-auto max-w-[650px] px-6 py-16 md:py-24">
-      <header className="mb-16">
-        <h1 className="mb-3 text-[32px] font-medium leading-tight tracking-tight">
-          Kyle Extrem
-        </h1>
-        <p className="text-[17px] leading-relaxed text-secondary">
-          {siteConfig.location}
-        </p>
-      </header>
-
-      <section className="mb-16 space-y-6 text-[17px] leading-relaxed">
+    <main className="mx-auto max-w-[650px] px-6 py-16 md:py-20">
+      <section className="mb-16 space-y-5 text-[16px] leading-[1.7]">
         <p>
-          I build media and software. I run{" "}
-          <Link href="/work" className="underline underline-offset-4">
-            Digest Media
-          </Link>
-          : three businesses in Newcastle, Australia.
-        </p>
-        
-        <p>
-          I write about building media, software and AI, and about deciding
-          what's worth building.
-        </p>
-
-        <p>
-          I build with {siteConfig.tools.join(", ")}.
+          I build media and software in Newcastle, Australia. I run Digest Media: Newcastle Digest, Testimo and Digest Studio.
         </p>
       </section>
 
-      <section className="mb-16">
-        <h2 className="mb-6 text-[13px] font-medium uppercase tracking-wide text-tertiary">
+      <section className="mb-20">
+        <h2 className="mb-8 text-[11px] font-medium uppercase tracking-wider text-tertiary">
           Projects
         </h2>
-        <div className="space-y-8">
+        <div className="space-y-10">
           {siteConfig.projects.map((project) => (
             <div key={project.name}>
-              <div className="mb-1 flex items-baseline gap-3">
+              <h3 className="mb-1 text-[18px] font-medium leading-tight">
                 <a
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium underline decoration-1 underline-offset-4"
+                  className="underline decoration-1 underline-offset-4"
                 >
                   {project.name}
                 </a>
-                {"metric" in project && project.metric && (
-                  <span className="text-[15px] text-tertiary">
-                    {"subscribers" in project.metric
-                      ? `${project.metric.subscribers.toLocaleString()} subscribers, ${project.metric.openRate}% open rate`
-                      : project.metric.price}
-                  </span>
-                )}
-              </div>
-              <p className="text-[15px] leading-relaxed text-secondary">
+              </h3>
+              {"metric" in project && project.metric && (
+                <p className="mb-2 text-[14px] leading-relaxed text-tertiary">
+                  {"subscribers" in project.metric
+                    ? `${project.metric.subscribers.toLocaleString()} subscribers · ${project.metric.openRate}% open rate`
+                    : project.metric.price}
+                </p>
+              )}
+              <p className="text-[16px] leading-[1.7] text-secondary">
                 {project.description}
               </p>
             </div>
@@ -68,37 +46,35 @@ export default async function HomePage() {
       </section>
 
       {recentPosts.length > 0 && (
-        <section className="mb-16">
-          <h2 className="mb-6 text-[13px] font-medium uppercase tracking-wide text-tertiary">
+        <section className="mb-20">
+          <h2 className="mb-8 text-[11px] font-medium uppercase tracking-wider text-tertiary">
             Writing
           </h2>
-          <div className="space-y-4">
+          <div className="space-y-5">
             {recentPosts.map((post) => (
-              <div key={post._id}>
+              <article key={post._id}>
                 <Link
                   href={`/writing/${post.slug.current}`}
                   className="group block"
                 >
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-medium underline decoration-1 underline-offset-4 group-hover:decoration-2">
-                      {post.title}
-                    </span>
-                    <span className="text-[15px] text-tertiary">
-                      {new Date(post.publishedAt).toLocaleDateString("en-US", {
-                        month: "short",
-                        day: "numeric",
-                        year: "numeric",
-                      })}
-                    </span>
-                  </div>
+                  <h3 className="mb-1 text-[16px] font-medium leading-tight underline decoration-1 underline-offset-4 group-hover:decoration-2">
+                    {post.title}
+                  </h3>
+                  <time className="text-[14px] text-tertiary">
+                    {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                    })}
+                  </time>
                 </Link>
-              </div>
+              </article>
             ))}
           </div>
-          <div className="mt-6">
+          <div className="mt-8">
             <Link
               href="/writing"
-              className="text-[15px] underline decoration-1 underline-offset-4"
+              className="text-[14px] text-secondary underline decoration-1 underline-offset-4 hover:text-foreground"
             >
               All posts →
             </Link>
@@ -106,19 +82,19 @@ export default async function HomePage() {
         </section>
       )}
 
-      <footer className="border-t border-border pt-8 text-[15px] text-tertiary">
+      <footer className="border-t border-border pt-6 text-[14px] text-tertiary">
         <a
           href={siteConfig.social.x}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline decoration-1 underline-offset-4"
+          className="underline decoration-1 underline-offset-4 hover:text-foreground"
         >
-          X
+          @kyledigestmedia
         </a>
         {" · "}
         <a
           href={`mailto:${siteConfig.author.email}`}
-          className="underline decoration-1 underline-offset-4"
+          className="underline decoration-1 underline-offset-4 hover:text-foreground"
         >
           Email
         </a>
