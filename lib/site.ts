@@ -4,8 +4,8 @@ export const site = {
   identity: "I build media and software in Newcastle, Australia.",
   
   // Optional: set to null if not provided
-  photoSrc: null as string | null,
-  email: null as string | null,
+  photoSrc: "/photos/kyle.jpeg",
+  email: "kyle@newcastledigest.com",
   
   // Social
   x: {
@@ -18,26 +18,26 @@ export const site = {
     digest: {
       name: "Newcastle Digest",
       year: 2024,
-      description: "A free weekly newsletter on Newcastle life, food and events",
+      description: "Free weekly newsletter on Newcastle life, food and events",
       subscribers: 7680,
       openRate: 55, // 4-week open rate
       url: "https://www.newcastledigest.com",
-      subscribeUrl: null as string | null,
-      archiveUrl: null as string | null,
+      subscribeUrl: "https://www.newcastledigest.com/#subscribe",
+      archiveUrl: "https://www.newcastledigest.com/previous-newsletters",
     },
     testimo: {
       name: "Testimo",
       year: null as number | null,
       description:
-        "Collects Google reviews, testimonials and referrals from one link after a job",
+        "Review software for Australian small businesses. Collects Google reviews, testimonials and referrals from one link after a job",
       price: 49, // AUD/month
-      url: null as string | null,
+      url: "https://www.testimo.com.au",
     },
     studio: {
       name: "Digest Studio",
       year: null as number | null,
       description: "Websites, local SEO and campaigns for Newcastle businesses",
-      url: null as string | null,
+      url: "https://digeststudio.com.au",
     },
   },
   
