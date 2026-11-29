@@ -1,41 +1,29 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
-import { Playfair_Display } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import { Nav } from "@/components/Nav";
-import { siteConfig } from "@/lib/config/site";
+import { site } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = localFont({
-  src: "../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
-  variable: "--font-geist-sans",
-  weight: "100 900",
-});
-
-const playfairDisplay = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-playfair-display",
-});
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.siteUrl),
+  metadataBase: new URL("https://www.kyleextrem.com"),
   title: {
-    default: "Kyle Extrem · Newcastle, NSW",
-    template: "%s · Kyle Extrem",
+    default: site.name,
+    template: `%s · ${site.name}`,
   },
-  description: siteConfig.description,
+  description: `${site.identity} I run Digest Media: Newcastle Digest, Testimo and Digest Studio.`,
   openGraph: {
     type: "website",
     locale: "en_AU",
-    url: siteConfig.siteUrl,
-    siteName: siteConfig.name,
-    title: "Kyle Extrem · Newcastle, NSW",
-    description: siteConfig.description,
+    url: "https://www.kyleextrem.com",
+    siteName: site.name,
+    title: site.name,
+    description: `${site.identity} I run Digest Media.`,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kyle Extrem · Newcastle, NSW",
-    description: siteConfig.description,
+    title: site.name,
+    description: `${site.identity} I run Digest Media.`,
   },
 };
 
@@ -45,16 +33,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${playfairDisplay.variable}`}>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <head>
         <script
-          // Read theme preference before rendering to avoid FOUC.
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");}}catch(e){}})();`,
           }}
         />
       </head>
-      <body className={`${geistSans.className} font-sans`}>
+      <body className={`${GeistSans.className} antialiased`}>
         <Nav />
         {children}
       </body>

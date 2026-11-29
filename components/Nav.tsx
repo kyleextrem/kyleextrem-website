@@ -1,64 +1,35 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { site } from "@/lib/site";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
-const navLinks = [
-  { href: "/work", label: "Work" },
-  { href: "/writing", label: "Writing" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-] as const;
-
 export function Nav() {
-  const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 0);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  if (pathname === "/") {
-    return null;
-  }
+  const showNow = site.now.items.length > 0;
 
   return (
-    <header
-      className={`sticky top-0 z-10 bg-background ${
-        scrolled ? "border-b border-subtle" : ""
-      }`}
-    >
-      <nav className="mx-auto flex max-w-content items-center justify-between gap-8 px-6 py-5 md:px-0">
-        <Link
-          href="/"
-          className="shrink-0 font-semibold text-foreground no-underline"
-        >
-          Kyle Extrem
+    <nav className="border-b border-hairline">
+      <div className="mx-auto flex max-w-[660px] items-center justify-between px-6 py-4">
+        <Link href="/" className="text-[15px] font-medium no-underline hover:opacity-70">
+          {site.name}
         </Link>
-        <div className="flex flex-wrap items-center justify-end gap-x-5 gap-y-2 text-sm">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-6">
-            {navLinks.map(({ href, label }) => (
-              <Link
-                key={href}
-                href={href}
-                className="whitespace-nowrap text-foreground no-underline hover:underline"
-              >
-                {label}
+        <div className="flex items-center gap-1 text-[15px]">
+          <Link href="/writing" className="px-2 text-muted no-underline hover:text-foreground">
+            Writing
+          </Link>
+          <span className="text-muted">·</span>
+          {showNow && (
+            <>
+              <Link href="/now" className="px-2 text-muted no-underline hover:text-foreground">
+                Now
               </Link>
-            ))}
-          </div>
-          <span
-            className="hidden h-4 w-px shrink-0 bg-[var(--border)] sm:block"
-            aria-hidden="true"
-          />
-          <ThemeToggle className="-mr-1 shrink-0" />
+              <span className="text-muted">·</span>
+            </>
+          )}
+          <Link href="/about" className="px-2 text-muted no-underline hover:text-foreground">
+            About
+          </Link>
+          <ThemeToggle className="ml-2" />
         </div>
-      </nav>
-    </header>
+      </div>
+    </nav>
   );
 }

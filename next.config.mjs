@@ -9,7 +9,17 @@ const nextConfig = {
       },
       {
         source: "/work-with-me",
-        destination: "/work",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/work",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/contact",
+        destination: "/about",
         permanent: true,
       },
     ];
