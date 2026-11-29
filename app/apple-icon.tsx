@@ -22,15 +22,14 @@ export default function AppleIcon() {
           background: "transparent",
         }}
       >
-        <svg
-          width="180"
-          height="180"
-          viewBox="0 0 180 180"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <circle cx="90" cy="90" r="89" fill="#FF914D" />
-        </svg>
+        <div
+          style={{
+            width: 178,
+            height: 178,
+            borderRadius: "50%",
+            background: "#FF914D",
+          }}
+        />
       </div>
     ),
     {
