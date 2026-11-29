@@ -1,74 +1,71 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllPosts } from "@/sanity/lib/api";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Writing",
-  description: "Kyle Extrem writes about building media, software and AI.",
 };
 
-// Revalidate every 60 seconds (time-based ISR)
 export const revalidate = 60;
 
 export default async function WritingPage() {
   const posts = await getAllPosts();
 
   return (
-    <main className="mx-auto max-w-[650px] px-6 py-16 md:py-20">
-      <h1 className="mb-12 text-[28px] font-medium leading-tight tracking-tight">
-        Writing
-      </h1>
+    <main className="mx-auto max-w-[660px] px-6 py-12 md:py-16">
+      <h1 className="mb-10 text-[20px] font-medium">Writing</h1>
 
-      <section>
-        {posts.length === 0 ? (
-          <p className="text-[14px] text-tertiary">Posts coming soon.</p>
-        ) : (
-          <div className="space-y-8">
-            {posts.map((post) => (
-              <article key={post._id}>
-                <Link
-                  href={`/writing/${post.slug.current}`}
-                  className="group block"
-                >
-                  <h2 className="mb-1 text-[18px] font-medium leading-tight underline decoration-1 underline-offset-4 group-hover:decoration-2">
+      {posts.length > 0 ? (
+        <div className="space-y-5">
+          {posts.map((post) => (
+            <article key={post._id}>
+              <Link
+                href={`/writing/${post.slug.current}`}
+                className="group flex items-start justify-between gap-4"
+              >
+                <div>
+                  <h2 className="mb-1 text-[16px] font-medium group-hover:opacity-70">
                     {post.title}
                   </h2>
-                  <time className="text-[14px] text-tertiary">
-                    {new Date(post.publishedAt).toLocaleDateString("en-US", {
-                      month: "long",
-                      day: "numeric",
-                      year: "numeric",
-                    })}
-                  </time>
                   {post.excerpt && (
-                    <p className="mt-2 text-[16px] leading-[1.7] text-secondary">
-                      {post.excerpt}
-                    </p>
+                    <p className="text-[15px] leading-relaxed text-muted">{post.excerpt}</p>
                   )}
-                </Link>
-              </article>
+                </div>
+                <time className="shrink-0 font-mono text-[13px] text-muted tabular-nums">
+                  {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                </time>
+              </Link>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div>
+          <p className="mb-3 text-[14px] font-medium text-muted">I write about</p>
+          <div className="mb-6 space-y-2">
+            {site.writing.topics.map((topic, i) => (
+              <p key={i} className="text-[15px] leading-relaxed">
+                {topic}
+              </p>
             ))}
           </div>
-        )}
-      </section>
-
-      <footer className="mt-16 border-t border-border pt-6 text-[14px] text-tertiary">
-        <a
-          href="https://x.com/kyledigestmedia"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline decoration-1 underline-offset-4 hover:text-foreground"
-        >
-          @kyledigestmedia
-        </a>
-        {" · "}
-        <a
-          href="mailto:kyle@newcastledigest.com"
-          className="underline decoration-1 underline-offset-4 hover:text-foreground"
-        >
-          Email
-        </a>
-      </footer>
+          <p className="text-[15px] leading-relaxed text-muted">
+            Until the first post is up, I post on X at{" "}
+            <a
+              href={site.x.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-foreground hover:opacity-70"
+            >
+              @{site.x.handle} ↗
+            </a>
+          </p>
+        </div>
+      )}
     </main>
   );
 }

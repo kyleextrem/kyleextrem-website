@@ -1,34 +1,29 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import { Nav } from "@/components/Nav";
-import { siteConfig } from "@/lib/config/site";
+import { site } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.siteUrl),
+  metadataBase: new URL("https://www.kyleextrem.com"),
   title: {
-    default: "Kyle Extrem",
-    template: "%s · Kyle Extrem",
+    default: site.name,
+    template: `%s · ${site.name}`,
   },
-  description: siteConfig.description,
+  description: `${site.identity} I run Digest Media: Newcastle Digest, Testimo and Digest Studio.`,
   openGraph: {
     type: "website",
     locale: "en_AU",
-    url: siteConfig.siteUrl,
-    siteName: siteConfig.name,
-    title: "Kyle Extrem",
-    description: siteConfig.description,
+    url: "https://www.kyleextrem.com",
+    siteName: site.name,
+    title: site.name,
+    description: `${site.identity} I run Digest Media.`,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kyle Extrem",
-    description: siteConfig.description,
+    title: site.name,
+    description: `${site.identity} I run Digest Media.`,
   },
 };
 
@@ -38,8 +33,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className={`${inter.className} antialiased`}>
+    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+      <body className={`${GeistSans.className} antialiased`}>
         <Nav />
         {children}
       </body>

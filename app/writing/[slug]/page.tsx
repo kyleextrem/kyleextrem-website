@@ -1,23 +1,17 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { PortableText } from "@portabletext/react";
 import { getPost, getAllPostSlugs } from "@/sanity/lib/api";
 import { urlForImage } from "@/sanity/lib/image";
-import { siteConfig } from "@/lib/config/site";
+import { site } from "@/lib/site";
 
-// Allow dynamic post URLs not pre-generated at build time
 export const dynamicParams = true;
-
-// Revalidate every 60 seconds (time-based ISR)
 export const revalidate = 60;
 
 export async function generateStaticParams() {
   const slugs = await getAllPostSlugs();
-  return slugs.map((slug) => ({
-    slug,
-  }));
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -29,9 +23,7 @@ export async function generateMetadata({
   const post = await getPost(slug);
 
   if (!post) {
-    return {
-      title: "Post Not Found",
-    };
+    return { title: "Post Not Found" };
   }
 
   const title = post.seoTitle || post.title;
@@ -45,12 +37,7 @@ export async function generateMetadata({
       description,
       type: "article",
       publishedTime: post.publishedAt,
-      authors: [siteConfig.author.name],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
+      authors: [site.name],
     },
   };
 }
@@ -71,68 +58,56 @@ const portableTextComponents = {
             className="w-full"
           />
           {value.alt && (
-            <figcaption className="mt-2 text-center text-[15px] text-tertiary">
+            <figcaption className="mt-2 text-center text-[14px] text-muted">
               {value.alt}
             </figcaption>
           )}
         </figure>
       );
     },
-    code: ({ value }: any) => {
-      return (
-        <pre className="my-6 overflow-x-auto rounded bg-muted p-4">
-          <code className="text-[14px]">{value.code}</code>
-        </pre>
-      );
-    },
+    code: ({ value }: any) => (
+      <pre className="my-6 overflow-x-auto rounded bg-[#f5f5f4] p-4">
+        <code className="font-mono text-[14px]">{value.code}</code>
+      </pre>
+    ),
   },
   block: {
     h1: ({ children }: any) => (
-      <h1 className="mb-6 mt-10 text-[28px] font-medium leading-tight tracking-tight">
-        {children}
-      </h1>
+      <h1 className="mb-6 mt-10 text-[24px] font-medium leading-tight">{children}</h1>
     ),
     h2: ({ children }: any) => (
-      <h2 className="mb-4 mt-10 text-[24px] font-medium leading-tight tracking-tight">
-        {children}
-      </h2>
+      <h2 className="mb-4 mt-10 text-[20px] font-medium leading-tight">{children}</h2>
     ),
     h3: ({ children }: any) => (
-      <h3 className="mb-3 mt-8 text-[20px] font-medium leading-tight">
-        {children}
-      </h3>
+      <h3 className="mb-3 mt-8 text-[18px] font-medium leading-tight">{children}</h3>
     ),
     normal: ({ children }: any) => (
-      <p className="mb-6 text-[17px] leading-relaxed">{children}</p>
+      <p className="mb-6 text-[17px] leading-[1.65]">{children}</p>
     ),
     blockquote: ({ children }: any) => (
-      <blockquote className="my-6 border-l-2 border-border pl-6 italic text-secondary">
+      <blockquote className="my-6 border-l-2 border-hairline pl-6 italic text-muted">
         {children}
       </blockquote>
     ),
   },
   marks: {
     link: ({ children, value }: any) => {
-      const rel = !value.href.startsWith("/")
-        ? "noopener noreferrer"
-        : undefined;
+      const rel = !value.href.startsWith("/") ? "noopener noreferrer" : undefined;
       return (
         <a
           href={value.href}
           rel={rel}
           target={value.blank ? "_blank" : undefined}
-          className="underline decoration-1 underline-offset-4"
+          className="underline decoration-1 underline-offset-2 hover:opacity-70"
         >
           {children}
         </a>
       );
     },
-    strong: ({ children }: any) => (
-      <strong className="font-medium">{children}</strong>
-    ),
+    strong: ({ children }: any) => <strong className="font-medium">{children}</strong>,
     em: ({ children }: any) => <em className="italic">{children}</em>,
     code: ({ children }: any) => (
-      <code className="rounded bg-muted px-1.5 py-0.5 text-[15px]">
+      <code className="rounded bg-[#f5f5f4] px-1.5 py-0.5 font-mono text-[15px]">
         {children}
       </code>
     ),
@@ -163,15 +138,13 @@ export default async function PostPage({
     post.mainImage?.asset?._ref ? urlForImage(post.mainImage as any) : null;
 
   return (
-    <main className="mx-auto max-w-[650px] px-6 py-16 md:py-20">
+    <main className="mx-auto max-w-[660px] px-6 py-12 md:py-16">
       <article>
         <header className="mb-10">
-          <h1 className="mb-4 text-[28px] font-medium leading-tight tracking-tight">
-            {post.title}
-          </h1>
-          <time className="text-[14px] text-tertiary">
+          <h1 className="mb-4 text-[24px] font-medium leading-tight">{post.title}</h1>
+          <time className="font-mono text-[13px] text-muted tabular-nums">
             {new Date(post.publishedAt).toLocaleDateString("en-US", {
-              month: "long",
+              month: "short",
               day: "numeric",
               year: "numeric",
             })}
@@ -190,30 +163,12 @@ export default async function PostPage({
           </div>
         )}
 
-        <div className="prose-custom">
+        <div>
           {post.body && (
             <PortableText value={post.body as any} components={portableTextComponents} />
           )}
         </div>
       </article>
-
-      <footer className="mt-16 border-t border-border pt-6 text-[14px] text-tertiary">
-        <a
-          href="https://x.com/kyledigestmedia"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline decoration-1 underline-offset-4 hover:text-foreground"
-        >
-          @kyledigestmedia
-        </a>
-        {" · "}
-        <a
-          href="mailto:kyle@newcastledigest.com"
-          className="underline decoration-1 underline-offset-4 hover:text-foreground"
-        >
-          Email
-        </a>
-      </footer>
     </main>
   );
 }

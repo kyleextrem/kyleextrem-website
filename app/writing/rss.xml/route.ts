@@ -1,7 +1,5 @@
 import { getAllPosts } from "@/sanity/lib/api";
-import { siteConfig } from "@/lib/config/site";
 
-// Revalidate every 60 seconds (time-based ISR)
 export const revalidate = 60;
 
 export async function GET() {
@@ -10,18 +8,18 @@ export async function GET() {
   const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>The Working File · Kyle Extrem</title>
-    <link>${siteConfig.siteUrl}/writing</link>
-    <description>Notes on local media, newsletters, travel and Newcastle by Kyle Extrem</description>
+    <title>Kyle Extrem</title>
+    <link>https://www.kyleextrem.com/writing</link>
+    <description>Writing by Kyle Extrem</description>
     <language>en-AU</language>
-    <atom:link href="${siteConfig.siteUrl}/writing/rss.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://www.kyleextrem.com/writing/rss.xml" rel="self" type="application/rss+xml" />
     ${posts
       .map(
         (post) => `
     <item>
       <title>${escapeXml(post.title)}</title>
-      <link>${siteConfig.siteUrl}/writing/${post.slug.current}</link>
-      <guid isPermaLink="true">${siteConfig.siteUrl}/writing/${post.slug.current}</guid>
+      <link>https://www.kyleextrem.com/writing/${post.slug.current}</link>
+      <guid isPermaLink="true">https://www.kyleextrem.com/writing/${post.slug.current}</guid>
       <pubDate>${new Date(post.publishedAt).toUTCString()}</pubDate>
       ${post.excerpt ? `<description>${escapeXml(post.excerpt)}</description>` : ""}
     </item>`

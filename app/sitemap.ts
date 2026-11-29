@@ -1,5 +1,4 @@
 import { MetadataRoute } from "next";
-import { siteConfig } from "@/lib/config/site";
 
 // Revalidate every 60 seconds (time-based ISR)
 export const revalidate = 60;
@@ -14,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const postSlugs = await getAllPostSlugs();
 
       posts = postSlugs.map((slug) => ({
-        url: `${siteConfig.siteUrl}/writing/${slug}`,
+        url: `https://www.kyleextrem.com/writing/${slug}`,
         lastModified: new Date(),
         changeFrequency: "monthly" as const,
         priority: 0.7,
@@ -26,19 +25,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     {
-      url: siteConfig.siteUrl,
+      url: "https://www.kyleextrem.com",
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1,
     },
     {
-      url: `${siteConfig.siteUrl}/writing`,
+      url: "https://www.kyleextrem.com/writing",
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${siteConfig.siteUrl}/about`,
+      url: "https://www.kyleextrem.com/about",
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,

@@ -1,8 +1,9 @@
 import { ImageResponse } from "next/og";
+import { site } from "@/lib/site";
 
 export const runtime = "edge";
 
-export const alt = "Kyle Extrem · Newcastle, NSW";
+export const alt = site.name;
 export const size = {
   width: 1200,
   height: 630,
@@ -15,8 +16,7 @@ export default async function Image() {
     (
       <div
         style={{
-          fontSize: 60,
-          background: "white",
+          background: "#FAFAF9",
           width: "100%",
           height: "100%",
           display: "flex",
@@ -24,24 +24,28 @@ export default async function Image() {
           alignItems: "center",
           justifyContent: "center",
           fontFamily: "system-ui",
+          padding: "80px",
         }}
       >
         <div
           style={{
             fontSize: 72,
-            fontWeight: "bold",
-            marginBottom: 20,
+            fontWeight: 500,
+            marginBottom: 24,
+            color: "#111",
           }}
         >
-          Kyle Extrem
+          {site.name}
         </div>
         <div
           style={{
             fontSize: 32,
-            color: "#666",
+            color: "#6B6B6B",
+            textAlign: "center",
+            maxWidth: "80%",
           }}
         >
-          Newcastle Digest · Testimo · Digest Studio
+          {site.identity}
         </div>
       </div>
     ),

@@ -1,67 +1,72 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/lib/config/site";
+import Image from "next/image";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `Kyle Extrem builds media and software in ${siteConfig.location}.`,
 };
 
 export default function AboutPage() {
   return (
-    <main className="mx-auto max-w-[650px] px-6 py-16 md:py-20">
-      <h1 className="mb-12 text-[28px] font-medium leading-tight tracking-tight">
-        About
-      </h1>
+    <main className="mx-auto max-w-[660px] px-6 py-12 md:py-16">
+      <h1 className="mb-10 text-[20px] font-medium">About</h1>
 
-      <div className="space-y-5 text-[16px] leading-[1.7]">
+      {site.photoSrc && (
+        <div className="mb-8">
+          <Image
+            src={site.photoSrc}
+            alt={site.name}
+            width={120}
+            height={120}
+            className="rounded-full"
+          />
+        </div>
+      )}
+
+      <div className="space-y-5 text-[17px] leading-[1.65]">
+        <p>I'm {site.name}. I live in {site.location}.</p>
+
         <p>
-          I'm Kyle Extrem. I live in {siteConfig.location}.
+          I started Newcastle Digest in {site.stats.startYear}. It's a free weekly newsletter on
+          Newcastle life, food and events. It has {site.stats.subscribers.toLocaleString()}+
+          subscribers and a {site.stats.openRate}% 4-week open rate ({site.stats.asOf}).
         </p>
 
         <p>
-          I started Newcastle Digest in {siteConfig.stats.digestStartYear}. It's
-          a free weekly newsletter on Newcastle life, food and events. It has {siteConfig.stats.digestSubscribers.toLocaleString()}{" "}
-          subscribers and a {siteConfig.stats.digestOpenRate}% open rate.
+          I built Testimo (${site.projects.testimo.price} AUD/month) for Australian small
+          businesses to collect Google reviews, testimonials and referrals from one link after a
+          job.
         </p>
 
-        <p>
-          I built Testimo to help Australian small businesses collect Google reviews,
-          testimonials and referrals from one link after a job. It costs $
-          {siteConfig.stats.testimoPricing} AUD per month.
-        </p>
+        <p>Digest Studio does websites, local SEO and campaigns for Newcastle businesses.</p>
+
+        <p>I build with {site.tools.join(", ")}.</p>
 
         <p>
-          Digest Studio does websites, local SEO and campaigns for Newcastle
-          businesses.
-        </p>
-
-        <p>
-          I build with {siteConfig.tools.join(", ")}.
-        </p>
-
-        <p>
-          I write about building media, software and AI, and about deciding
-          what's worth building.
+          I write about building media and software with AI, and deciding what's worth building.
         </p>
       </div>
 
-      <footer className="mt-16 border-t border-border pt-6 text-[14px] text-tertiary">
-        <a
-          href={siteConfig.social.x}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline decoration-1 underline-offset-4 hover:text-foreground"
-        >
-          @kyledigestmedia
-        </a>
-        {" · "}
-        <a
-          href={`mailto:${siteConfig.author.email}`}
-          className="underline decoration-1 underline-offset-4 hover:text-foreground"
-        >
-          Email
-        </a>
-      </footer>
+      <div className="mt-10 border-t border-hairline pt-5">
+        <p className="text-[15px] leading-relaxed">
+          <a
+            href={site.x.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:opacity-70"
+          >
+            @{site.x.handle}
+          </a>
+          {site.email && (
+            <>
+              {" · "}
+              <a href={`mailto:${site.email}`} className="hover:opacity-70">
+                {site.email}
+              </a>
+            </>
+          )}
+        </p>
+      </div>
     </main>
   );
 }
