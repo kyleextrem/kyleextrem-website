@@ -1,18 +1,20 @@
 import fs from "fs";
 import path from "path";
 
+const PUBLIC_DIR = "public";
+
 const PROFILE_CANDIDATES = [
-  "public/kyle.jpg",
-  "public/kyle.jpeg",
-  "public/photos/kyle.jpg",
-  "public/photos/kyle.jpeg",
+  "kyle.jpg",
+  "kyle.jpeg",
+  "photos/kyle.jpg",
+  "photos/kyle.jpeg",
 ] as const;
 
 export function getProfilePhotoSrc(): string | null {
   for (const relativePath of PROFILE_CANDIDATES) {
-    const fullPath = path.join(process.cwd(), relativePath);
+    const fullPath = path.join(/*turbopackIgnore: true*/ process.cwd(), PUBLIC_DIR, relativePath);
     if (fs.existsSync(fullPath)) {
-      return `/${relativePath.replace(/^public\//, "")}`;
+      return `/${relativePath}`;
     }
   }
   return null;

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Playfair_Display } from "next/font/google";
 import { Nav } from "@/components/Nav";
+import { siteConfig } from "@/lib/config/site";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -17,9 +18,25 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Kyle Extrem",
-  description:
-    "Newcastle newsletter builder, software maker, and writer.",
+  metadataBase: new URL(siteConfig.siteUrl),
+  title: {
+    default: "Kyle Extrem · Newcastle, NSW",
+    template: "%s · Kyle Extrem",
+  },
+  description: siteConfig.description,
+  openGraph: {
+    type: "website",
+    locale: "en_AU",
+    url: siteConfig.siteUrl,
+    siteName: siteConfig.name,
+    title: "Kyle Extrem · Newcastle, NSW",
+    description: siteConfig.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kyle Extrem · Newcastle, NSW",
+    description: siteConfig.description,
+  },
 };
 
 export default function RootLayout({

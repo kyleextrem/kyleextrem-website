@@ -6,10 +6,10 @@ import { useEffect, useState } from "react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const navLinks = [
+  { href: "/work", label: "Work" },
   { href: "/writing", label: "Writing" },
-  { href: "/work-with-me", label: "Work with me" },
   { href: "/about", label: "About" },
-  { href: "/photos", label: "Photos" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export function Nav() {
