@@ -1,33 +1,29 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { PortableText } from "@portabletext/react";
 import { getPost, getAllPostSlugs } from "@/sanity/lib/api";
 import { urlForImage } from "@/sanity/lib/image";
-import { portableTextComponents } from "@/components/PortableTextComponents";
-import { BeehiivEmbed } from "@/components/BeehiivEmbed";
-import { siteConfig } from "@/lib/config/site";
-import { SectionHeading } from "@/components/SectionHeading";
+import { site } from "@/lib/site";
+
+export const dynamicParams = true;
+export const revalidate = 60;
 
 export async function generateStaticParams() {
   const slugs = await getAllPostSlugs();
-  return slugs.map((slug) => ({
-    slug,
-  }));
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const post = await getPost(params.slug);
+  const { slug } = await params;
+  const post = await getPost(slug);
 
   if (!post) {
-    return {
-      title: "Post Not Found",
-    };
+    return { title: "Post Not Found" };
   }
 
   const title = post.seoTitle || post.title;
@@ -41,22 +37,98 @@ export async function generateMetadata({
       description,
       type: "article",
       publishedTime: post.publishedAt,
-      authors: [siteConfig.author.name],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
+      authors: [site.name],
     },
   };
 }
 
+const portableTextComponents = {
+  types: {
+    image: ({ value }: any) => {
+      const imageUrl = urlForImage(value);
+      if (!imageUrl) return null;
+
+      return (
+        <figure className="my-8">
+          <Image
+            src={imageUrl.url()}
+            alt={value.alt || ""}
+            width={1200}
+            height={675}
+            className="w-full"
+          />
+          {value.alt && (
+            <figcaption className="mt-2 text-center text-[14px] text-muted">
+              {value.alt}
+            </figcaption>
+          )}
+        </figure>
+      );
+    },
+    code: ({ value }: any) => (
+      <pre className="my-6 overflow-x-auto rounded bg-[#f5f5f4] p-4">
+        <code className="font-mono text-[14px]">{value.code}</code>
+      </pre>
+    ),
+  },
+  block: {
+    h1: ({ children }: any) => (
+      <h1 className="mb-6 mt-10 text-[24px] font-medium leading-tight">{children}</h1>
+    ),
+    h2: ({ children }: any) => (
+      <h2 className="mb-4 mt-10 text-[20px] font-medium leading-tight">{children}</h2>
+    ),
+    h3: ({ children }: any) => (
+      <h3 className="mb-3 mt-8 text-[18px] font-medium leading-tight">{children}</h3>
+    ),
+    normal: ({ children }: any) => (
+      <p className="mb-6 text-[17px] leading-[1.65]">{children}</p>
+    ),
+    blockquote: ({ children }: any) => (
+      <blockquote className="my-6 border-l-2 border-hairline pl-6 italic text-muted">
+        {children}
+      </blockquote>
+    ),
+  },
+  marks: {
+    link: ({ children, value }: any) => {
+      const rel = !value.href.startsWith("/") ? "noopener noreferrer" : undefined;
+      return (
+        <a
+          href={value.href}
+          rel={rel}
+          target={value.blank ? "_blank" : undefined}
+          className="underline decoration-1 underline-offset-2 hover:opacity-70"
+        >
+          {children}
+        </a>
+      );
+    },
+    strong: ({ children }: any) => <strong className="font-medium">{children}</strong>,
+    em: ({ children }: any) => <em className="italic">{children}</em>,
+    code: ({ children }: any) => (
+      <code className="rounded bg-[#f5f5f4] px-1.5 py-0.5 font-mono text-[15px]">
+        {children}
+      </code>
+    ),
+  },
+  list: {
+    bullet: ({ children }: any) => (
+      <ul className="my-6 ml-6 list-disc space-y-2">{children}</ul>
+    ),
+    number: ({ children }: any) => (
+      <ol className="my-6 ml-6 list-decimal space-y-2">{children}</ol>
+    ),
+  },
+};
+
 export default async function PostPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const post = await getPost(params.slug);
+  const { slug } = await params;
+  const post = await getPost(slug);
 
   if (!post) {
     notFound();
@@ -66,52 +138,36 @@ export default async function PostPage({
     post.mainImage?.asset?._ref ? urlForImage(post.mainImage as any) : null;
 
   return (
-    <main className="mx-auto max-w-content px-6 pb-16 pt-12 md:px-0 md:pt-12">
+    <main className="mx-auto max-w-[660px] px-6 py-12 md:py-16">
       <article>
-        <header className="mb-8">
-          <h1 className="mb-4 font-heading text-[32px] font-bold">
-            {post.title}
-          </h1>
-          <p className="text-sm text-muted">
-            {new Date(post.publishedAt).toLocaleDateString("en-AU", {
+        <header className="mb-10">
+          <h1 className="mb-4 text-[24px] font-medium leading-tight">{post.title}</h1>
+          <time className="font-mono text-[13px] text-muted tabular-nums">
+            {new Date(post.publishedAt).toLocaleDateString("en-US", {
+              month: "short",
               day: "numeric",
-              month: "long",
               year: "numeric",
             })}
-          </p>
+          </time>
         </header>
 
         {imageUrl && (
-          <div className="mb-8">
+          <div className="mb-10">
             <Image
               src={imageUrl.url()}
               alt={post.mainImage?.alt || ""}
               width={1200}
-              height={630}
-              className="w-full rounded-lg"
+              height={675}
+              className="w-full"
             />
           </div>
         )}
 
-        <div className="space-y-4 text-[18px] [&_a]:underline [&_a]:underline-offset-2 [&_h2]:mt-8 [&_h2]:font-heading [&_h2]:font-normal [&_h3]:mt-6 [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-5">
+        <div>
           {post.body && (
-            <PortableText value={post.body} components={portableTextComponents} />
+            <PortableText value={post.body as any} components={portableTextComponents} />
           )}
         </div>
-
-        <section className="mt-12">
-          <SectionHeading>Subscribe to The Working File</SectionHeading>
-          <p className="mb-4 text-sm text-muted">
-            New posts straight to your inbox
-          </p>
-          <BeehiivEmbed />
-        </section>
-
-        <p className="mt-12">
-          <Link href="/writing" className="no-underline hover:underline">
-            ← All posts
-          </Link>
-        </p>
       </article>
     </main>
   );
