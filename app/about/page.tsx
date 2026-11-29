@@ -41,8 +41,6 @@ export default function AboutPage() {
 
         <p>Digest Studio does websites, local SEO and campaigns for Newcastle businesses.</p>
 
-        <p>I build with {site.tools.join(", ")}.</p>
-
         <p>
           I write about building media and software with AI, and deciding what's worth building.
         </p>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export function Nav() {
   const showNow = site.now.items.length > 0;
@@ -26,6 +27,8 @@ export function Nav() {
           <Link href="/about" className="px-2 text-muted no-underline hover:text-foreground">
             About
           </Link>
+          <span className="text-muted mx-1">·</span>
+          <ThemeToggle />
         </div>
       </div>
     </nav>

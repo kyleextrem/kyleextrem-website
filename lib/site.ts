@@ -27,7 +27,7 @@ export const site = {
     },
     testimo: {
       name: "Testimo",
-      year: null as number | null,
+      year: 2026,
       description:
         "Review software for Australian small businesses. Collects Google reviews, testimonials and referrals from one link after a job",
       price: 49, // AUD/month
@@ -35,7 +35,7 @@ export const site = {
     },
     studio: {
       name: "Digest Studio",
-      year: null as number | null,
+      year: 2026,
       description: "Websites, local SEO and campaigns for Newcastle businesses",
       url: "https://digeststudio.com.au",
     },
@@ -48,9 +48,6 @@ export const site = {
     startYear: 2024,
     asOf: "Nov 2026",
   },
-  
-  // Tech stack
-  tools: ["Cursor", "Next.js", "Vercel", "Supabase"],
   
   // Now page (set items to populate the page)
   now: {

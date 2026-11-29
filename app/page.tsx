@@ -278,7 +278,7 @@ export default async function HomePage() {
 
       {/* Footer */}
       <footer className="border-t border-hairline pt-5 font-mono text-[12px] text-muted">
-        <NewcastleTime /> · Built with Next.js, Sanity and Vercel
+        <NewcastleTime />
       </footer>
     </main>
   );
