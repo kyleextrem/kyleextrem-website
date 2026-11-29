@@ -10,6 +10,12 @@ import { BeehiivEmbed } from "@/components/BeehiivEmbed";
 import { siteConfig } from "@/lib/config/site";
 import { SectionHeading } from "@/components/SectionHeading";
 
+// Allow dynamic post URLs not pre-generated at build time
+export const dynamicParams = true;
+
+// Revalidate every 60 seconds (time-based ISR)
+export const revalidate = 60;
+
 export async function generateStaticParams() {
   const slugs = await getAllPostSlugs();
   return slugs.map((slug) => ({
@@ -20,9 +26,10 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const post = await getPost(params.slug);
+  const { slug } = await params;
+  const post = await getPost(slug);
 
   if (!post) {
     return {
@@ -54,9 +61,10 @@ export async function generateMetadata({
 export default async function PostPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const post = await getPost(params.slug);
+  const { slug } = await params;
+  const post = await getPost(slug);
 
   if (!post) {
     notFound();

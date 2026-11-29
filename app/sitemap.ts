@@ -1,6 +1,9 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/config/site";
 
+// Revalidate every 60 seconds (time-based ISR)
+export const revalidate = 60;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let posts: MetadataRoute.Sitemap = [];
 

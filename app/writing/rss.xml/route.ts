@@ -1,6 +1,9 @@
 import { getAllPosts } from "@/sanity/lib/api";
 import { siteConfig } from "@/lib/config/site";
 
+// Revalidate every 60 seconds (time-based ISR)
+export const revalidate = 60;
+
 export async function GET() {
   const posts = await getAllPosts();
 

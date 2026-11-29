@@ -9,6 +9,9 @@ export const metadata: Metadata = {
     "The Working File is Kyle Extrem's newsletter about local media, newsletters, travel and Newcastle.",
 };
 
+// Revalidate every 60 seconds (time-based ISR)
+export const revalidate = 60;
+
 export default async function WritingPage() {
   const posts = await getAllPosts();
 
