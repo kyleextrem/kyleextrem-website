@@ -1,42 +1,96 @@
 # kyleextrem.com
 
-Personal site for Kyle Extrem — Next.js 14, TypeScript, Tailwind CSS. Deploy on [Vercel](https://vercel.com).
+Personal site for Kyle Extrem — Next.js 16, TypeScript, Tailwind CSS, Sanity CMS. Deploy on [Vercel](https://vercel.com).
 
-## Develop
+## Setup
+
+### 1. Install Dependencies
 
 ```bash
 npm install
+```
+
+### 2. Configure Environment Variables
+
+Copy `.env.example` to `.env.local` and fill in your Sanity project details:
+
+```bash
+cp .env.example .env.local
+```
+
+See [sanity/MIGRATION.md](./sanity/MIGRATION.md) for detailed Sanity setup instructions.
+
+### 3. Run Development Server
+
+```bash
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-## Before deploy
+## Sanity CMS
 
-1. Add your profile photo at `public/kyle.jpg` (homepage header).
-2. Add photos to `public/photos/` (jpg, png, webp, etc.).
-3. Replace the Beehiiv placeholder in `components/BeehiivEmbed.tsx` with your embed code.
-4. Update social URLs in `components/SocialLinks.tsx` if needed.
-5. Replace `[year]` on the about page when you’re ready.
+The blog is powered by Sanity CMS. Access the Studio at `/studio`.
+
+- **Local**: [http://localhost:3000/studio](http://localhost:3000/studio)
+- **Production**: [https://www.kyleextrem.com/studio](https://www.kyleextrem.com/studio)
+
+For complete setup instructions, including:
+- Creating a Sanity project
+- Configuring CORS origins
+- Setting up revalidation webhooks
+- Importing seed data
+
+See [sanity/MIGRATION.md](./sanity/MIGRATION.md).
+
+## Configuration
+
+Site-wide settings are in `lib/config/site.ts`:
+- URLs for businesses
+- Social media links
+- Statistics (subscribers, open rates)
+- HubSpot form IDs
 
 ## Content
 
-Writing lives in `content/writing/*.mdx` with frontmatter:
+### Blog Posts
 
-```yaml
----
-title: "Post title"
-date: "2026-06-01"
-description: "One line"
----
-```
+Managed through Sanity Studio at `/studio`. Posts support:
+- Rich text with Portable Text
+- Images with alt text
+- Code blocks
+- Tags
+- SEO overrides
+
+### Profile Photo
+
+Add your profile photo at `public/kyle.jpg` or `public/photos/kyle.jpeg`.
 
 ## Deploy
 
-Push to GitHub and import the repo in Vercel, or:
+### Vercel
 
-```bash
-npx vercel
-```
+1. Push to GitHub
+2. Import the repo in Vercel
+3. Add environment variables (see `.env.example`)
+4. Deploy
 
 Set the production domain to `kyleextrem.com` in the Vercel project settings.
+
+### Environment Variables Required
+
+- `NEXT_PUBLIC_SANITY_PROJECT_ID` - Your Sanity project ID
+- `NEXT_PUBLIC_SANITY_DATASET` - Your Sanity dataset (usually "production")
+- `SANITY_REVALIDATE_SECRET` - Secret for webhook revalidation
+
+## Features
+
+- ✅ Sanity CMS with embedded Studio
+- ✅ Blog with RSS feed
+- ✅ ISR with on-demand revalidation
+- ✅ SEO-optimized (metadata, sitemap, robots.txt)
+- ✅ OG images
+- ✅ Dark mode
+- ✅ HubSpot form integration
+- ✅ beehiiv newsletter integration
+- ✅ Responsive design

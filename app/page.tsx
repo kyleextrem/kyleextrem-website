@@ -1,45 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink } from "@/components/ExternalLink";
-import { PhotoGrid } from "@/components/PhotoGrid";
-import { PostList } from "@/components/PostList";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SocialLinks } from "@/components/SocialLinks";
 import { getProfilePhotoSrc } from "@/lib/profile";
-import { getAllPosts } from "@/lib/posts";
-import { getPhotoFilenames } from "@/lib/photos";
+import { getAllPosts as getAllSanityPosts } from "@/sanity/lib/api";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { siteConfig } from "@/lib/config/site";
 
-const buildingItems = [
-  {
-    name: "Newcastle Digest",
-    note: "Weekly newsletter for Newcastle locals",
-    href: "https://newcastledigest.com.au",
-    external: true,
-  },
-  {
-    name: "Testimo",
-    note: "Google review automation for local businesses",
-    href: "https://testimo.com.au",
-    external: true,
-  },
-  {
-    name: "Digest Studio",
-    note: "Newcastle marketing studio",
-    href: "https://digeststudio.com.au",
-    external: true,
-  },
-  {
-    name: "The Working File",
-    note: "Personal newsletter on local media, travel, Newcastle",
-    href: "https://working-file.beehiiv.com",
-    external: true,
-  },
-] as const;
-
-export default function HomePage() {
-  const recentPosts = getAllPosts().slice(0, 3);
-  const hasPhotos = getPhotoFilenames().length > 0;
+export default async function HomePage() {
+  const recentPosts = (await getAllSanityPosts()).slice(0, 1);
   const profilePhotoSrc = getProfilePhotoSrc();
 
   return (
@@ -63,58 +33,98 @@ export default function HomePage() {
         <p className="mb-0 font-heading text-[28px] font-bold leading-none">
           Kyle Extrem
         </p>
+        <p className="mt-1 text-sm text-muted">Newcastle, NSW</p>
         <SocialLinks className="mt-2" />
       </header>
 
       <div className="space-y-4 text-[18px] leading-[1.8]">
-        <p>I&apos;m Kyle, a Newcastle-based solopreneur.</p>
         <p>
-          I built Newcastle Digest from nothing. It&apos;s now one of
-          Newcastle&apos;s largest independent newsletters with over 7,000
-          subscribers. Off the back of it I&apos;ve launched Digest Studio, a
-          marketing studio helping Newcastle businesses grow, and a handful of
-          software products built around problems I kept running into along the
-          way.
+          I&apos;m Kyle. I live in Newcastle, NSW and run three businesses here.
         </p>
-        <p>
-          I believe local media is having a moment. People are turning away from
-          traditional outlets and toward independent creators who actually know
-          their city. It&apos;s a more sustainable, people-first model, and
-          it&apos;s only getting bigger.
-        </p>
-        <p>
-          This site is where I share what I&apos;m learning, about building an
-          audience, launching products, and running a local media business. If
-          you&apos;re a Newcastle business looking to grow, or a newsletter
-          operator anywhere in the world trying to build something real, I&apos;d
-          love to help.
-        </p>
-      </div>
 
-      <SectionHeading>
-        Things I&apos;m building // Things I&apos;ve built
-      </SectionHeading>
-      <ul className="list-none space-y-2 p-0">
-        {buildingItems.map((item) => (
-          <li key={item.name}>
-            {item.external ? (
-              <ExternalLink href={item.href} className="no-underline hover:underline">
-                {item.name}
+        <div className="space-y-3">
+          <div>
+            <p className="mb-1 font-semibold">Newcastle Digest</p>
+            <p className="mb-1 text-[16px]">
+              A free weekly email about what&apos;s on in Newcastle. It goes out every
+              Wednesday.
+            </p>
+            <p className="text-sm text-muted">
+              {siteConfig.stats.digestSubscribers} subscribers ·{" "}
+              {siteConfig.stats.digestOpenRate} open rate (last 4 weeks) ·{" "}
+              {siteConfig.stats.digestInstagram} Instagram followers [KYLE TO CONFIRM]
+            </p>
+            <p>
+              →{" "}
+              <ExternalLink
+                href={siteConfig.links.newcastleDigest}
+                className="no-underline hover:underline"
+              >
+                {siteConfig.links.newcastleDigest}
               </ExternalLink>
-            ) : (
-              <Link href={item.href} className="no-underline hover:underline">
-                {item.name}
-              </Link>
-            )}
-            <span className="text-muted"> ({item.note})</span>
-          </li>
-        ))}
-      </ul>
+            </p>
+          </div>
+
+          <div>
+            <p className="mb-1 font-semibold">Testimo</p>
+            <p className="mb-1 text-[16px]">
+              Review software for Australian small businesses. You send one link after
+              a job, and the customer can leave a Google review, photos, a testimonial
+              or a referral.
+            </p>
+            <p>
+              →{" "}
+              <ExternalLink
+                href={siteConfig.links.testimo}
+                className="no-underline hover:underline"
+              >
+                {siteConfig.links.testimo}
+              </ExternalLink>
+            </p>
+          </div>
+
+          <div>
+            <p className="mb-1 font-semibold">Digest Studio</p>
+            <p className="mb-1 text-[16px]">
+              Websites, local SEO and content for Newcastle businesses.
+            </p>
+            <p>
+              →{" "}
+              <ExternalLink
+                href={siteConfig.links.digestStudio}
+                className="no-underline hover:underline"
+              >
+                {siteConfig.links.digestStudio}
+              </ExternalLink>
+            </p>
+          </div>
+        </div>
+      </div>
 
       {recentPosts.length > 0 ? (
         <>
-          <SectionHeading>Recent writing</SectionHeading>
-          <PostList posts={recentPosts} />
+          <SectionHeading>Latest writing</SectionHeading>
+          <ul className="list-none space-y-2 p-0">
+            {recentPosts.map((post) => (
+              <li key={post._id}>
+                <Link
+                  href={`/writing/${post.slug.current}`}
+                  className="no-underline hover:underline"
+                >
+                  {post.title}
+                </Link>
+                <span className="text-muted">
+                  {" "}
+                  ·{" "}
+                  {new Date(post.publishedAt).toLocaleDateString("en-AU", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                  })}
+                </span>
+              </li>
+            ))}
+          </ul>
           <p className="mt-4">
             <Link href="/writing" className="no-underline hover:underline">
               All posts →
@@ -123,33 +133,17 @@ export default function HomePage() {
         </>
       ) : null}
 
-      {hasPhotos ? (
-        <>
-          <SectionHeading>Photos</SectionHeading>
-          <PhotoGrid limit={6} />
-          <p className="mt-4">
-            <Link href="/photos" className="no-underline hover:underline">
-              More →
-            </Link>
-          </p>
-          <p className="mt-2 text-sm text-muted">Shot on Sony A6700</p>
-        </>
-      ) : null}
-
-      <SectionHeading>Work with me</SectionHeading>
-      <p>
-        I&apos;m available for freelance writing, newsletter consulting, content
-        strategy, and partnerships through Newcastle Digest. If you&apos;re working
-        on something in Newcastle or local media, get in touch.
-      </p>
-      <p className="mt-4">
-        <Link href="/work-with-me" className="no-underline hover:underline">
-          More →
+      <div className="mt-12">
+        <Link
+          href="/contact"
+          className="inline-block rounded-md bg-foreground px-6 py-3 font-medium text-background no-underline hover:opacity-90"
+        >
+          Get in touch →
         </Link>
-      </p>
+      </div>
 
       <footer className="mt-16 text-sm text-muted">
-        Kyle Extrem · Newcastle, NSW
+        <small>Figures as of {siteConfig.stats.asOf}.</small>
       </footer>
     </main>
   );

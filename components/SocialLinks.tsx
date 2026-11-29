@@ -1,24 +1,19 @@
 import {
   InstagramIcon,
-  LinkedInIcon,
   TwitterIcon,
 } from "@/components/SocialIcons";
+import { siteConfig } from "@/lib/config/site";
 
 const socials = [
   {
-    label: "Twitter / X",
-    href: "https://x.com/exodzs",
+    label: "X",
+    href: siteConfig.social.x,
     Icon: TwitterIcon,
   },
   {
     label: "Instagram",
-    href: "https://instagram.com/kyleextrem",
+    href: siteConfig.social.instagram,
     Icon: InstagramIcon,
-  },
-  {
-    label: "LinkedIn",
-    href: "https://linkedin.com/in/kyleextrem",
-    Icon: LinkedInIcon,
   },
 ] as const;
 
@@ -43,7 +38,7 @@ export function SocialLinks({
               rel="noopener noreferrer"
               className="no-underline hover:underline"
             >
-              {social.label === "Twitter / X" ? "Twitter/X" : social.label}
+              {social.label}
             </a>
           </span>
         ))}
