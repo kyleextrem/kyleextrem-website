@@ -12,18 +12,19 @@ export default async function HomePage() {
     <main className="mx-auto max-w-[660px] px-6 py-12 md:py-16">
       {/* Intro */}
       <section className="mb-12">
-        <div className="mb-6 flex items-start gap-4">
+        <div className="mb-6 flex items-center gap-4">
           {site.photoSrc && (
             <Image
               src={site.photoSrc}
               alt={site.name}
               width={56}
               height={56}
-              className="rounded-full"
+              className="rounded-full object-cover object-[center_top]"
+              style={{ borderRadius: "9999px" }}
             />
           )}
           <div>
-            <h1 className="mb-3 text-[20px] font-medium leading-tight">{site.name}</h1>
+            <h1 className="text-[20px] font-medium leading-tight">{site.name}</h1>
           </div>
         </div>
 
@@ -43,10 +44,9 @@ export default async function HomePage() {
         </div>
 
         <p className="mt-6 font-mono text-[13px] text-muted">
-          <span className="tabular-nums">{site.stats.subscribers.toLocaleString()}+ subscribers</span> ·{" "}
-          <span className="tabular-nums">{site.stats.openRate}% 4-week open rate</span> · weekly since{" "}
-          <span className="tabular-nums">{site.stats.startYear}</span>
-          <span className="ml-2 text-[12px]">as of {site.stats.asOf}</span>
+          <span className="tabular-nums">{site.stats.openRate}% 4-week open rate</span> ·{" "}
+          weekly since <span className="tabular-nums">{site.stats.startYear}</span> ·{" "}
+          <span className="text-[12px]">as of {site.stats.asOf}</span>
         </p>
       </section>
 

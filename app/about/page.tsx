@@ -16,9 +16,10 @@ export default function AboutPage() {
           <Image
             src={site.photoSrc}
             alt={site.name}
-            width={120}
-            height={120}
-            className="rounded-full"
+            width={112}
+            height={112}
+            className="rounded-full object-cover object-[center_top]"
+            style={{ borderRadius: "9999px" }}
           />
         </div>
       )}
